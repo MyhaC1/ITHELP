@@ -70,7 +70,7 @@ textarea {
     font-family: inherit;
 }
 
-.submit-btn {
+.submit-button {
     width: 100%;
     padding: 15px;
     background: var(--tg-theme-button-color, #007bff);
@@ -81,6 +81,7 @@ textarea {
     font-weight: 600;
     cursor: pointer;
     transition: all 0.3s;
+    margin-top: 20px;
 }
 
 .submit-btn:hover:not(:disabled) {

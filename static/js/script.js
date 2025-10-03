@@ -27,25 +27,13 @@ function initTelegramWebApp() {
 function checkFormCompleteness() {
     const mainReason = document.getElementById('mainReason').value;
     const additionalDetails = document.getElementById('additionalDetails').value;
-    const description = document.getElementById('description').value.trim();
     
-    const isComplete = mainReason && additionalDetails && description;
-    
+    // Кнопка всегда активна
     if (tg && tg.MainButton) {
-        if (isComplete) {
-            tg.MainButton.show();
-        } else {
-            tg.MainButton.hide();
-        }
+        tg.MainButton.show();
     }
     
-    // Также обновляем состояние обычной кнопки
-    const submitBtn = document.getElementById('submit');
-    if (submitBtn) {
-        submitBtn.disabled = !isComplete;
-    }
-    
-    return isComplete;
+    return mainReason && additionalDetails;
 }
 
 // Функция для получения вложенного значения из объекта по строке типа "labels.main_reason"
@@ -431,6 +419,14 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     
     function handleFormSubmit() {
+        const mainReason = document.getElementById('mainReason').value;
+        const additionalDetails = document.getElementById('additionalDetails').value;
+        
+        if (!mainReason || !additionalDetails) {
+            showNotification('Пожалуйста, выберите проблему из перечня', 'error');
+            return;
+        }
+
         const jsonFields = texts.json_fields || {};
         
         const formData = {};
