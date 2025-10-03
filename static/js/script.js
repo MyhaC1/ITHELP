@@ -5,6 +5,7 @@ let tg = window.Telegram.WebApp;
 function initTelegramWebApp() {
     if (tg) {
         console.log('Telegram WebApp инициализирован');
+        document.body.classList.add('telegram-webapp'); // Добавляем класс к body
         tg.expand(); // Расширяем WebApp на весь экран
         tg.ready(); // Сообщаем что WebApp готов
         

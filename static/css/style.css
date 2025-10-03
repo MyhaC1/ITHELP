@@ -99,8 +99,8 @@ textarea {
 }
 
 /* Скрываем обычную кнопку в Telegram WebApp */
-body.telegram-webapp .submit-btn {
-    display: none;
+body.telegram-webapp .submit-button {
+    display: none !important;
 }
 
 /* Скрываем JSON вывод в Telegram WebApp */
