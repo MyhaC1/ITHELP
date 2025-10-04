@@ -419,7 +419,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
     
-    async function handleFormSubmit() {
+    function handleFormSubmit() {
         const mainReason = document.getElementById('mainReason').value;
         const additionalDetails = document.getElementById('additionalDetails').value;
         
@@ -437,15 +437,6 @@ document.addEventListener('DOMContentLoaded', function() {
         
         // Добавляем timestamp
         formData.timestamp = new Date().toISOString();
-        
-        // Получаем системную информацию
-        try {
-            const response = await fetch('http://localhost:5000/api/system-info');
-            const systemInfo = await response.json();
-            formData.systemInfo = systemInfo;
-        } catch (error) {
-            console.error('Ошибка при получении системной информации:', error);
-        }
         
         // Показываем JSON (только не в Telegram)
         if (!tg) {
